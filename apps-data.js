@@ -35,7 +35,7 @@ window.IF22_APPS = [
         name: 'Hibi 日々',
         logo: 'logos/hibi.png',
         color: '#F3E3C7',
-        status: 'soon',
+        status: 'live',
         platforms: ['iPhone', 'iPad', 'Android'],
         tagline: {
             tr: 'Sayfa çevirme hissi veren dijital ajanda.',
@@ -49,8 +49,10 @@ window.IF22_APPS = [
             tr: ['Gerçek sayfa çevirme animasyonu', 'Kalemle yaz, çiz, çıkartma yapıştır', 'Kapak ve kâğıt türünü sen seç', 'Yapılacaklar, alışkanlık ve su takibi', 'Fotoğraflarla anı sayfaları', 'Hibi Plus ile cihazlar arası eşitleme'],
             en: ['Real page-turn animation', 'Write, draw and add stickers with a pen', 'Pick your own cover and paper', 'To-dos, habits and water tracking', 'Memory pages with photos', 'Sync across devices with Hibi Plus']
         },
-        links: {},
-        screens: 0,
+        links: {
+            appstore: 'https://apps.apple.com/tr/app/hibi-%E6%97%A5%E3%80%85-dijital-ajanda/id6825963069'
+        },
+        screens: 6,
         legal: [
             { key: 'privacy', href: 'hibi_privacy_policy.html' },
             { key: 'terms', href: 'hibi_terms.html' },
@@ -80,7 +82,7 @@ window.IF22_APPS = [
         links: {
             appstore: 'https://apps.apple.com/app/pawfect-time/id6827670572'
         },
-        screens: 0,
+        screens: 6,
         legal: [
             { key: 'privacy', href: 'pawfecttime_privacy_policy.html' },
             { key: 'terms', href: 'pawfecttime_terms.html' },
