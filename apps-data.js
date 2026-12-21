@@ -38,21 +38,22 @@ window.IF22_APPS = [
         status: 'live',
         platforms: ['iPhone', 'iPad', 'Android'],
         tagline: {
-            tr: 'Sayfa çevirme hissi veren dijital ajanda.',
-            en: 'A digital planner that feels like turning real pages.'
+            tr: 'Her gün için küçük bir an.',
+            en: 'A little space for every day.'
         },
         desc: {
-            tr: 'Günlük planlarını, hedeflerini, notlarını ve anılarını kalemle yazıp çizebildiğin, kapağından kâğıdına kadar kişiselleştirebildiğin bir ajandada topla.',
-            en: 'Bring your daily plans, goals, notes and memories together in a planner you can write and draw in with a pen, and personalise from cover to paper.'
+            tr: 'Sayfaları parmağınla çevirdiğin, kalemle yazıp çizdiğin, kapağını ve kâğıdını kendin seçtiğin bir dijital ajanda. Günlük planların, hedeflerin, notların ve anıların tek bir rafta.',
+            en: 'A digital planner where you turn pages with your finger, write and draw with a pen, and pick your own cover and paper. Your daily plans, goals, notes and memories, all on one shelf.'
         },
         features: {
-            tr: ['Gerçek sayfa çevirme animasyonu', 'Kalemle yaz, çiz, çıkartma yapıştır', 'Kapak ve kâğıt türünü sen seç', 'Yapılacaklar, alışkanlık ve su takibi', 'Fotoğraflarla anı sayfaları', 'Hibi Plus ile cihazlar arası eşitleme'],
-            en: ['Real page-turn animation', 'Write, draw and add stickers with a pen', 'Pick your own cover and paper', 'To-dos, habits and water tracking', 'Memory pages with photos', 'Sync across devices with Hibi Plus']
+            tr: ['Kâğıt gibi kıvrılan, sesli sayfa çevirme', 'Apple Pencil ile doğal el yazısı', 'Yıllık, aylık ve haftalık planlar', 'Alışkanlık ve su takibi', 'Çıkartma, washi bant ve polaroid fotoğraflar', 'Tüm cihazlarda eşitleme'],
+            en: ['Page turns that curl like paper, with sound', 'Natural handwriting with Apple Pencil', 'Yearly, monthly and weekly plans', 'Habit and water tracking', 'Stickers, washi tape and polaroid photos', 'Sync across all your devices']
         },
         links: {
-            appstore: 'https://apps.apple.com/tr/app/hibi-%E6%97%A5%E3%80%85-dijital-ajanda/id6825963069'
+            appstore: 'https://apps.apple.com/tr/app/hibi-%E6%97%A5%E3%80%85-dijital-ajanda/id6825963069',
+            play: 'https://play.google.com/store/apps/details?id=com.if22software.hibi'
         },
-        screens: 6,
+        screens: 7,
         legal: [
             { key: 'privacy', href: 'hibi_privacy_policy.html' },
             { key: 'terms', href: 'hibi_terms.html' },
