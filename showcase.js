@@ -1,5 +1,6 @@
 /* Renders app.html. Apps with a full showcase bring their content in showcase/<id>/page.js:
-   window.IF22_SHOWCASE[id] = { device, hero, features, screens, extras, faq, final } with { tr, en } texts.
+   window.IF22_SHOWCASE[id] = { device, hero, features, screens, extras, faq, final } with { tr, en } texts,
+   and their palette in showcase/<id>/style.css.
    The rest get a shorter page built from apps-data.js. */
 (function () {
     'use strict';
@@ -16,6 +17,23 @@
     function esc(s) { var d = document.createElement('div'); d.textContent = s; return d.innerHTML; }
     function arrow(path) {
         return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="' + path + '"/></svg>';
+    }
+
+    // Building blocks for the page.js files.
+    function text(tr, en) { return { tr: tr, en: en }; }
+    function icon(d) {
+        return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + d + '</svg>';
+    }
+    function sticker(svg, style) { return '<div class="sc-float" style="' + style + '" aria-hidden="true">' + svg + '</div>'; }
+    // Single-choice chip row: marks the clicked button and hands over its index.
+    function chooser(row, onPick) {
+        row.addEventListener('click', function (e) {
+            var b = e.target.closest('button');
+            if (!b) return;
+            row.querySelector('[aria-pressed="true"]').setAttribute('aria-pressed', 'false');
+            b.setAttribute('aria-pressed', 'true');
+            onPick(+b.dataset.i);
+        });
     }
 
     function tile(app) {
@@ -68,8 +86,8 @@
                 '<p class="sc-lead">' + esc(L(app.desc)) + '</p>' +
                 '<div class="sc-cta">' + stores + '</div>' +
                 (hero.notes ? '<ul class="sc-notes">' + L(hero.notes).map(function (n) { return '<li>' + CHECK + esc(n) + '</li>'; }).join('') + '</ul>' : '') +
-            '</div><div class="sc-stage ' + (hero.shots ? device : 'logo') + '">' +
-                (hero.shots ? frame(hero.shots[0], '', 'back') + frame(hero.shots[1], app.name, 'front') : tile(app)) +
+            '</div><div class="sc-stage ' + (hero.shots ? device : hero.art ? 'art' : 'logo') + '">' +
+                (hero.shots ? frame(hero.shots[0], '', 'back') + frame(hero.shots[1], app.name, 'front') : hero.art ? hero.art(lang) : tile(app)) +
                 (hero.decor ? hero.decor(lang) : '') +
             '</div></div></div></section>';
 
@@ -97,7 +115,7 @@
                 return '<details><summary>' + esc(L(q.q)) + '</summary><p>' + esc(L(q.a)) + '</p></details>';
             }).join('') + '</div></div></section>';
 
-        if (page.final) html += '<section class="sc-section sc-final"><div class="sc-wrap">' + (page.final.art ? page.final.art(lang) : '') +
+        if (page.final) html += '<section class="sc-section sc-final"><div class="sc-wrap">' + (page.final.art ? page.final.art(lang) : tile(app)) +
             '<h2>' + esc(L(page.final.title)) + '</h2><p>' + esc(L(page.final.sub)) + '</p><div class="sc-cta">' + stores + '</div></div></section>';
 
         html += '<div class="sc-wrap"><div class="sc-links"><nav aria-label="' + esc(t('app.legal')) + '"><h2>' + esc(t('app.legal')) + '</h2><ul>' +
@@ -119,5 +137,5 @@
         });
     }
 
-    window.if22Showcase = { render: render };
+    window.if22Showcase = { render: render, text: text, icon: icon, sticker: sticker, chooser: chooser };
 }());

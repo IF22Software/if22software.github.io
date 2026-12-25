@@ -3,6 +3,8 @@
 (function () {
     'use strict';
 
+    var icon = window.if22Showcase.icon, sticker = window.if22Showcase.sticker;
+
     var COVERS = [
         { tr: 'Pudra pötikare', en: 'Blush gingham', tile: [14, 14], ribbon: 'rgba(122,46,53,.85)', rects: [[0, 0, 14, 14, '#F6ECE4'], [0, 0, 7, 14, 'rgba(227,176,166,.6)'], [0, 0, 14, 7, 'rgba(227,176,166,.6)']] },
         { tr: 'Lacivert çizgili', en: 'Navy stripe', tile: [16, 10], ribbon: 'rgba(232,183,174,.9)', rects: [[0, 0, 16, 10, '#F3EDE0'], [0, 0, 8, 10, '#2F4A7A']] },
@@ -53,12 +55,6 @@
     var DAISY = '<svg viewBox="0 0 64 64">' + petals(10, 6, 11, 18, '#fff') + '<circle cx="32" cy="32" r="10" fill="#F2B84B"/></svg>';
     var STAR = '<svg viewBox="0 0 64 64"><path d="M32 7l7.4 15.6 17 2.3-12.4 11.9 3 17L32 45.6l-15 8.2 3-17L7.6 24.9l17-2.3z" fill="#F6CF6B" stroke="#fff" stroke-width="5" stroke-linejoin="round" paint-order="stroke"/></svg>';
     var HEART = '<svg viewBox="0 0 64 64"><path d="M32 53S10 40 10 25.5C10 17.5 16 13 21.5 13 26 13 30 15.5 32 19.5 34 15.5 38 13 42.5 13 48 13 54 17.5 54 25.5 54 40 32 53 32 53z" fill="#D9707A" stroke="#fff" stroke-width="6" stroke-linejoin="round" paint-order="stroke"/></svg>';
-
-    function sticker(svg, style) { return '<div class="sc-float" style="' + style + '" aria-hidden="true">' + svg + '</div>'; }
-
-    function icon(d) {
-        return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + d + '</svg>';
-    }
 
     window.IF22_SHOWCASE.hibi = {
         device: 'tablet',
@@ -126,14 +122,10 @@
                 },
                 mount: function (el, lang) {
                     var book = el.querySelector('.hb-book'), name = el.querySelector('.hb-name');
-                    el.querySelector('.hb-grid').addEventListener('click', function (e) {
-                        var b = e.target.closest('button');
-                        if (!b) return;
-                        el.querySelector('[aria-pressed="true"]').setAttribute('aria-pressed', 'false');
-                        b.setAttribute('aria-pressed', 'true');
-                        chosenCover = +b.dataset.i;
-                        book.innerHTML = cover(COVERS[chosenCover]);
-                        name.textContent = COVERS[chosenCover][lang];
+                    window.if22Showcase.chooser(el.querySelector('.hb-grid'), function (i) {
+                        chosenCover = i;
+                        book.innerHTML = cover(COVERS[i]);
+                        name.textContent = COVERS[i][lang];
                     });
                 }
             },

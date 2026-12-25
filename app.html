@@ -23,10 +23,13 @@
         document.documentElement.setAttribute('data-app', app.id);
         document.documentElement.style.setProperty('--app-color', app.color);
         if (!app.showcase) return;
-        var fonts = document.createElement('link');
-        fonts.rel = 'stylesheet';
-        fonts.href = app.showcase.fonts;
-        document.head.appendChild(fonts);
+        [app.showcase.fonts, 'showcase/' + app.id + '/style.css'].forEach(function (href) {
+            var link = document.createElement('link');
+            link.rel = 'stylesheet';
+            link.setAttribute('blocking', 'render');
+            link.href = href;
+            document.head.appendChild(link);
+        });
     }());
     </script>
 </head>
