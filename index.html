@@ -8,78 +8,59 @@
     <script>try{document.documentElement.setAttribute('data-theme',localStorage.getItem('if22-theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'))}catch(e){}</script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400..800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
     <script src="site.js" defer></script>
     <script src="i18n.js" defer></script>
     <script src="apps-data.js" defer></script>
     <style>
-        .play {
-            position: relative;
-            flex-grow: 1;
-            min-height: 440px;
-            overflow: hidden;
-            background-image: radial-gradient(var(--dot) 1.5px, transparent 1.5px);
-            background-size: 22px 22px;
-        }
+        .play { flex-grow: 1; min-height: 440px; overflow: hidden; }
 
         .floater {
-            position: absolute; left: 0; top: 0;
+            position: absolute; left: 0; top: 0; z-index: 2;
             display: block;
-            border: 3px solid var(--line);
             border-radius: 24%;
-            box-shadow: 5px 5px 0 var(--shadow-c);
+            box-shadow: var(--shadow-lg);
             touch-action: none;
             user-select: none; -webkit-user-select: none;
             -webkit-tap-highlight-color: transparent;
             cursor: grab;
             will-change: transform;
-            z-index: 2;
         }
+        .floater:focus-visible { border-radius: 24%; }
         .floater img {
             width: 100%; height: 100%;
             object-fit: cover;
-            border-radius: calc(24% - 2px);
+            border-radius: inherit;
             pointer-events: none;
         }
-        .floater.held { cursor: grabbing; z-index: 4; box-shadow: 10px 10px 0 var(--shadow-c); }
+        .floater.held { cursor: grabbing; z-index: 4; }
         .floater .tag {
             position: absolute; left: 50%; top: calc(100% + 12px);
             transform: translateX(-50%);
             white-space: nowrap;
-            padding: 4px 9px;
-            background: var(--ink); color: var(--bg);
-            border: 2px solid var(--line);
+            padding: 5px 14px; border-radius: 999px;
+            background: var(--card); color: var(--text); box-shadow: var(--shadow);
+            font-size: 0.95rem; font-weight: 700;
             opacity: 0; pointer-events: none;
             transition: opacity 0.12s;
         }
         .floater:hover .tag, .floater:focus-visible .tag, .floater.held .tag { opacity: 1; }
 
-        .corner {
-            position: absolute; z-index: 3;
-            pointer-events: none;
-        }
-        .corner-bl {
-            left: 20px; bottom: 20px;
-            padding: 14px 18px;
-            max-width: 340px;
-            background: var(--surface);
-            border: 3px solid var(--line);
-            box-shadow: var(--shadow);
-        }
-        .corner-bl strong { display: block; font-size: 1.375rem; font-weight: 800; letter-spacing: -0.03em; }
-        .corner-bl span { display: block; margin-top: 2px; color: var(--muted); font-size: 0.95rem; line-height: 1.4; }
+        .corner { position: absolute; z-index: 3; pointer-events: none; }
+        .corner-bl { left: 24px; bottom: 24px; max-width: 340px; padding: 18px 22px; }
+        .corner-bl strong { display: block; font-size: 1.35rem; font-weight: 800; line-height: 1.25; }
+        .corner-bl span { display: block; margin-top: 4px; color: var(--body); line-height: 1.45; }
         .corner-br {
-            right: 20px; bottom: 20px;
-            padding: 6px 10px;
-            background: var(--yellow); color: var(--on-color);
-            border: 2px solid var(--line);
-            transform: rotate(2deg);
+            right: 24px; bottom: 24px;
+            padding: 8px 16px; border-radius: 999px;
+            background: var(--yellow); color: #22303A;
+            font-size: 0.95rem; font-weight: 700;
         }
         @media (max-width: 640px) {
-            .corner-bl { left: 12px; right: 12px; bottom: 12px; max-width: none; padding: 10px 14px; }
-            .corner-bl strong { font-size: 1.125rem; }
-            .corner-br { right: 12px; bottom: auto; top: 12px; }
+            .corner-bl { left: 16px; right: 16px; bottom: 16px; max-width: none; padding: 14px 18px; }
+            .corner-bl strong { font-size: 1.15rem; }
+            .corner-br { right: 16px; bottom: auto; top: 16px; }
         }
     </style>
 </head>
@@ -107,11 +88,12 @@
     </header>
 
     <main class="play" id="play">
-        <div class="corner corner-bl">
+        <div class="blobs"></div>
+        <div class="corner corner-bl box">
             <strong>IF22 Software</strong>
             <span data-i18n="index.about">İki kişilik bağımsız bir mobil uygulama stüdyosu.</span>
         </div>
-        <p class="corner corner-br mono" id="hint" data-i18n="index.hint">Logoları tut, fırlat ya da birine tıkla.</p>
+        <p class="corner corner-br" id="hint" data-i18n="index.hint">Logoları tut, fırlat ya da birine tıkla.</p>
     </main>
 
     <footer>
@@ -163,7 +145,7 @@
             el.style.background = app.color;
             el.setAttribute('aria-label', app.name);
             el.draggable = false;
-            el.innerHTML = '<img src="' + app.logo + '" alt="" draggable="false"><span class="tag mono"></span>';
+            el.innerHTML = '<img src="' + app.logo + '" alt="" draggable="false"><span class="tag"></span>';
             el.querySelector('.tag').textContent = app.name;
             play.appendChild(el);
 

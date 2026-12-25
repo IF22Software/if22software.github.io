@@ -7,28 +7,25 @@
     <script>try{document.documentElement.setAttribute('data-theme',localStorage.getItem('if22-theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'))}catch(e){}</script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400..800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
     <script src="site.js" defer></script>
     <script src="i18n.js" defer></script>
     <style>
-        .team { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 32px; padding-bottom: 80px; max-width: 900px; }
-        .member { padding: 28px; display: flex; flex-direction: column; }
-        .member:nth-child(1) { transform: rotate(-0.8deg); }
-        .member:nth-child(2) { transform: rotate(0.8deg); }
+        .team { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 24px; padding-bottom: 88px; }
+        .member { display: flex; flex-direction: column; padding: clamp(26px, 4vw, 40px); }
+        .who { display: flex; align-items: center; gap: 20px; }
         .avatar {
-            width: 96px; height: 96px;
-            border: 3px solid var(--line); box-shadow: var(--shadow);
-            overflow: hidden; margin-bottom: 20px;
-            display: flex; align-items: center; justify-content: center;
-            font-weight: 800; font-size: 1.75rem; color: var(--on-color);
+            flex: none; width: 104px; height: 104px; border-radius: 32%; overflow: hidden;
+            display: grid; place-items: center;
+            background: var(--blob-2); font-weight: 800; font-size: 1.75rem;
         }
         .avatar img { width: 100%; height: 100%; object-fit: cover; }
-        .member h2 { font-size: 1.75rem; font-weight: 800; letter-spacing: -0.03em; }
-        .member .role { margin-top: 8px; align-self: flex-start; }
-        .member p.bio { margin-top: 14px; color: var(--muted); line-height: 1.55; flex-grow: 1; }
-        .member .links { margin-top: 22px; display: flex; gap: 12px; flex-wrap: wrap; }
-        .member .links .btn { padding: 8px 14px; font-size: 0.9rem; }
+        .member h2 { font-size: 1.6rem; font-weight: 800; line-height: 1.2; }
+        .member .role { margin-top: 4px; color: var(--body); }
+        .member .bio { margin-top: 22px; color: var(--body); flex-grow: 1; }
+        .member .links { margin-top: 24px; display: flex; flex-wrap: wrap; gap: 10px; }
+        @media (max-width: 420px) { .who { gap: 16px; } .avatar { width: 80px; height: 80px; } .member h2 { font-size: 1.35rem; } }
     </style>
 </head>
 <body>
@@ -55,34 +52,43 @@
     </header>
 
     <main>
+        <div class="blobs"></div>
         <div class="wrap">
             <div class="page-head">
-                <h1><span class="highlight" data-i18n="team.title">Ekibimiz</span></h1>
+                <h1><span data-i18n="team.title">Ekibimiz</span></h1>
                 <p data-i18n="team.sub">IF22 Software'ın arkasındaki insanlar.</p>
             </div>
             <div class="team">
                 <article class="member box">
-                    <div class="avatar" style="background:var(--blue)">
+                    <div class="who">
+                        <div class="avatar">
                         <img src="pp/ibra.jpg" alt="İbrahim Binbuğa" onerror="this.parentNode.textContent='IB'">
                     </div>
-                    <h2>İbrahim Binbuğa</h2>
-                    <span class="role badge mono" style="background:var(--yellow);color:var(--on-color)">Co-Founder &amp; Developer</span>
+                        <div>
+                            <h2>İbrahim Binbuğa</h2>
+                            <p class="role">Co-Founder &amp; Developer</p>
+                        </div>
+                    </div>
                     <p class="bio" data-i18n="team.ibrahim.bio">Yazılım mühendisi. Flutter ve iOS ile mobil uygulamalar geliştirir; AI entegrasyonları ve App Store yayın süreçleri üzerine deneyimlidir.</p>
                     <div class="links">
-                        <a href="https://www.linkedin.com/in/ibrahim-binbu%C4%9Fa/" target="_blank" rel="noopener noreferrer" class="btn btn-white">LinkedIn</a>
-                        <a href="https://github.com/ibrahimbinbuga" target="_blank" rel="noopener noreferrer" class="btn btn-white">GitHub</a>
+                        <a href="https://www.linkedin.com/in/ibrahim-binbu%C4%9Fa/" target="_blank" rel="noopener noreferrer" class="btn btn-soft">LinkedIn</a>
+                        <a href="https://github.com/ibrahimbinbuga" target="_blank" rel="noopener noreferrer" class="btn btn-soft">GitHub</a>
                     </div>
                 </article>
                 <article class="member box">
-                    <div class="avatar" style="background:var(--pink)">
+                    <div class="who">
+                        <div class="avatar">
                         <img src="pp/fet.jpg" alt="Fethiye Sarı" onerror="this.parentNode.textContent='FS'">
                     </div>
-                    <h2>Fethiye Sarı</h2>
-                    <span class="role badge mono" style="background:var(--green);color:var(--on-color)">Co-Founder &amp; Developer</span>
+                        <div>
+                            <h2>Fethiye Sarı</h2>
+                            <p class="role">Co-Founder &amp; Developer</p>
+                        </div>
+                    </div>
                     <p class="bio" data-i18n="team.fethiye.bio">Yazılım mühendisi. Flutter ile çok platformlu mobil uygulamalar geliştirir; backend entegrasyonları ve AI destekli ürün geliştirme üzerine odaklanır.</p>
                     <div class="links">
-                        <a href="https://www.linkedin.com/in/fethiye-sari/" target="_blank" rel="noopener noreferrer" class="btn btn-white">LinkedIn</a>
-                        <a href="https://github.com/fethiyesari" target="_blank" rel="noopener noreferrer" class="btn btn-white">GitHub</a>
+                        <a href="https://www.linkedin.com/in/fethiye-sari/" target="_blank" rel="noopener noreferrer" class="btn btn-soft">LinkedIn</a>
+                        <a href="https://github.com/fethiyesari" target="_blank" rel="noopener noreferrer" class="btn btn-soft">GitHub</a>
                     </div>
                 </article>
             </div>

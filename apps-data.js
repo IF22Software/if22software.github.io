@@ -1,6 +1,6 @@
 /* App catalogue (sorted newest first by `added` at the bottom) — drives the floating logos (index), the grid (apps) and the detail pages (app.html?app=…).
    Screenshots live in screens/<id>/1.jpg … <screens>.jpg (pulled from the App Store listing).
-   Apps with `showcase` use the soft page instead: showcase/<id>/page.js + a palette in showcase.css. */
+   Apps with `showcase` have a full page: showcase/<id>/page.js + a palette in showcase.css. */
 window.IF22_APPS = [
     {
         id: 'pairplot',
@@ -37,7 +37,7 @@ window.IF22_APPS = [
         logo: 'logos/hibi.png',
         color: '#F3E3C7',
         status: 'live',
-        platforms: ['iPhone', 'iPad', 'Android'],
+        platforms: ['iPad', 'iPhone', 'Android'],
         tagline: {
             tr: 'Her gün için küçük bir an.',
             en: 'A little space for every day.'

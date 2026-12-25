@@ -1,5 +1,6 @@
-/* Renders the soft app page. Content comes from showcase/<id>/page.js:
-   window.IF22_SHOWCASE[id] = { hero, features, screens, extras, faq, final } with { tr, en } texts. */
+/* Renders app.html. Apps with a full showcase bring their content in showcase/<id>/page.js:
+   window.IF22_SHOWCASE[id] = { device, hero, features, screens, extras, faq, final } with { tr, en } texts.
+   The rest get a shorter page built from apps-data.js. */
 (function () {
     'use strict';
 
@@ -17,8 +18,31 @@
         return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="' + path + '"/></svg>';
     }
 
+    function tile(app) {
+        return '<div class="sc-tile">' + (app.logo ? '<img src="' + app.logo + '" alt="">' : esc(app.initials)) + '</div>';
+    }
+
+    // Apps without their own showcase: tagline, store artwork and the short feature list.
+    function basicPage(app) {
+        var shots = [];
+        for (var i = 1; i <= app.screens; i++) shots.push({ img: i });
+        var platforms = app.platforms.join(' · ');
+        return {
+            device: 'poster',
+            dir: 'screens/' + app.id + '/',
+            hero: {
+                meta: { tr: platforms, en: platforms },
+                title: { tr: [app.tagline.tr], en: [app.tagline.en] },
+                shots: shots.length > 1 ? [2, 1] : null
+            },
+            screens: shots.length ? { title: { tr: 'Ekranlar', en: 'Screens' }, items: shots } : null,
+            lines: app.features
+        };
+    }
+
     function render(root, app, apps) {
-        var page = window.IF22_SHOWCASE[app.id];
+        var page = window.IF22_SHOWCASE[app.id] || basicPage(app);
+        var device = page.device || 'phone';
         var t = window.if22i18n.t, lang = window.if22i18n.lang();
         function L(v) { return v[lang] || v.tr; }
 
@@ -26,37 +50,40 @@
             return '<div class="sc-head">' + (s.kicker ? '<p class="sc-kicker">' + esc(L(s.kicker)) + '</p>' : '') +
                 '<h2>' + esc(L(s.title)) + '</h2>' + (s.sub ? '<p>' + esc(L(s.sub)) + '</p>' : '') + '</div>';
         }
-        function phone(src, alt, cls, lazy) {
-            return '<div class="sc-phone' + (cls ? ' ' + cls : '') + '"><img src="' + src + '" alt="' + esc(alt) + '" width="620" height="1353"' + (lazy ? ' loading="lazy"' : '') + '></div>';
+        function frame(img, alt, cls, lazy) {
+            return '<div class="sc-device ' + device + (cls ? ' ' + cls : '') + '"><img src="' + dir + img + '.jpg" alt="' + esc(alt) + '"' + (lazy ? ' loading="lazy"' : '') + '></div>';
         }
 
         var stores = ['appstore', 'play'].filter(function (k) { return app.links[k]; }).map(function (k) {
             return '<a class="sc-store" href="' + app.links[k] + '" target="_blank" rel="noopener noreferrer">' + STORE_ICONS[k] + esc(t('app.' + k)) + '</a>';
-        }).join('') || '<strong>' + esc(t('app.soonNote')) + '</strong>';
-        var dir = 'showcase/' + app.id + '/screens/';
+        }).join('') || '<span class="badge badge-soon">' + esc(t('app.soonNote')) + '</span>';
+        var dir = page.dir || 'showcase/' + app.id + '/screens/';
         var hero = page.hero;
 
         var html = '<section class="sc-hero"><i class="sc-blob b1"></i><i class="sc-blob b2"></i><div class="sc-wrap">' +
             '<a class="sc-back" href="apps.html">' + esc(t('app.back')) + '</a>' +
             '<div class="sc-hero-grid"><div>' +
-                '<div class="sc-id"><img src="' + app.logo + '" alt="" width="60" height="60"><div><b>' + esc(app.name) + '</b><span>' + esc(L(hero.meta)) + '</span></div></div>' +
-                '<h1>' + esc(L(hero.title)[0]) + ' <span class="sc-hand">' + esc(L(hero.title)[1]) + '</span></h1>' +
+                '<div class="sc-id">' + tile(app) + '<div><b>' + esc(app.name) + '</b><span>' + esc(L(hero.meta)) + '</span></div></div>' +
+                '<h1>' + esc(L(hero.title)[0]) + (L(hero.title)[1] ? ' <span class="sc-hand">' + esc(L(hero.title)[1]) + '</span>' : '') + '</h1>' +
                 '<p class="sc-lead">' + esc(L(app.desc)) + '</p>' +
                 '<div class="sc-cta">' + stores + '</div>' +
-                '<ul class="sc-notes">' + L(hero.notes).map(function (n) { return '<li>' + CHECK + esc(n) + '</li>'; }).join('') + '</ul>' +
-            '</div><div class="sc-stage">' +
-                phone(dir + hero.phones[0] + '.jpg', '', 'back') + phone(dir + hero.phones[1] + '.jpg', app.name, 'front') +
+                (hero.notes ? '<ul class="sc-notes">' + L(hero.notes).map(function (n) { return '<li>' + CHECK + esc(n) + '</li>'; }).join('') + '</ul>' : '') +
+            '</div><div class="sc-stage ' + (hero.shots ? device : 'logo') + '">' +
+                (hero.shots ? frame(hero.shots[0], '', 'back') + frame(hero.shots[1], app.name, 'front') : tile(app)) +
                 (hero.decor ? hero.decor(lang) : '') +
             '</div></div></div></section>';
 
-        html += '<section class="sc-section">' + head(page.features) + '<div class="sc-wrap sc-features">' +
+        if (page.lines) html += '<section class="sc-section"><div class="sc-head"><h2>' + esc(t('app.features')) + '</h2></div><div class="sc-wrap"><ul class="sc-lines">' +
+            L(page.lines).map(function (f) { return '<li>' + CHECK + esc(f) + '</li>'; }).join('') + '</ul></div></section>';
+
+        if (page.features) html += '<section class="sc-section">' + head(page.features) + '<div class="sc-wrap sc-features">' +
             page.features.items.map(function (f) {
                 return '<article class="sc-card"><div class="sc-ic">' + f.icon + '</div><h3>' + esc(L(f.title)) + '</h3><p>' + esc(L(f.text)) + '</p></article>';
             }).join('') + '</div></section>';
 
-        html += '<section class="sc-section">' + head(page.screens) + '<div class="sc-rail" tabindex="0" role="group" aria-label="' + esc(t('app.screens')) + '">' +
+        if (page.screens) html += '<section class="sc-section">' + head(page.screens) + '<div class="sc-rail ' + device + '" tabindex="0" role="group" aria-label="' + esc(t('app.screens')) + '">' +
             page.screens.items.map(function (s) {
-                return '<figure>' + phone(dir + s.img + '.jpg', L(s.caption), '', true) + '<figcaption>' + esc(L(s.caption)) + '</figcaption></figure>';
+                return '<figure>' + frame(s.img, s.caption ? L(s.caption) : app.name, '', true) + (s.caption ? '<figcaption>' + esc(L(s.caption)) + '</figcaption>' : '') + '</figure>';
             }).join('') + '</div><div class="sc-rail-ctrl">' +
             '<button class="sc-round" data-dir="-1" aria-label="' + esc(t('app.prev')) + '">' + arrow('M15 5l-7 7 7 7') + '</button>' +
             '<button class="sc-round" data-dir="1" aria-label="' + esc(t('app.next')) + '">' + arrow('M9 5l7 7-7 7') + '</button></div></section>';
@@ -65,12 +92,12 @@
             html += '<section class="sc-section" data-extra="' + i + '">' + head(x) + '<div class="sc-wrap">' + x.html(lang) + '</div></section>';
         });
 
-        html += '<section class="sc-section">' + head(page.faq) + '<div class="sc-wrap"><div class="sc-faq">' +
+        if (page.faq) html += '<section class="sc-section">' + head(page.faq) + '<div class="sc-wrap"><div class="sc-faq">' +
             page.faq.items.map(function (q) {
                 return '<details><summary>' + esc(L(q.q)) + '</summary><p>' + esc(L(q.a)) + '</p></details>';
             }).join('') + '</div></div></section>';
 
-        html += '<section class="sc-section sc-final"><div class="sc-wrap">' + (page.final.art ? page.final.art(lang) : '') +
+        if (page.final) html += '<section class="sc-section sc-final"><div class="sc-wrap">' + (page.final.art ? page.final.art(lang) : '') +
             '<h2>' + esc(L(page.final.title)) + '</h2><p>' + esc(L(page.final.sub)) + '</p><div class="sc-cta">' + stores + '</div></div></section>';
 
         html += '<div class="sc-wrap"><div class="sc-links"><nav aria-label="' + esc(t('app.legal')) + '"><h2>' + esc(t('app.legal')) + '</h2><ul>' +
@@ -85,7 +112,7 @@
 
         var rail = root.querySelector('.sc-rail');
         root.querySelectorAll('.sc-rail-ctrl button').forEach(function (b) {
-            b.addEventListener('click', function () { rail.scrollBy({ left: b.dataset.dir * 276, behavior: 'smooth' }); });
+            b.addEventListener('click', function () { rail.scrollBy({ left: b.dataset.dir * (rail.firstElementChild.offsetWidth + 28), behavior: 'smooth' }); });
         });
         (page.extras || []).forEach(function (x, i) {
             if (x.mount) x.mount(root.querySelector('[data-extra="' + i + '"]'), lang);

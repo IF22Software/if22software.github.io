@@ -61,17 +61,18 @@
     }
 
     window.IF22_SHOWCASE.hibi = {
+        device: 'tablet',
         hero: {
-            meta: { tr: 'iPhone, iPad ve Android için', en: 'For iPhone, iPad and Android' },
+            meta: { tr: 'iPad, Android tablet ve telefonlar için', en: 'For iPad, Android tablets and phones' },
             title: { tr: ['Her gün için', 'küçük bir an.'], en: ['A little space', 'for every day.'] },
             notes: { tr: ['Ücretsiz başla', 'Reklam yok', 'Tüm cihazlarında'], en: ['Free to start', 'No ads', 'On all your devices'] },
-            phones: [2, 3],
+            shots: ['turn', 'calendar'],
             decor: function (lang) {
-                return sticker(FLOWER, 'left:-1%;top:3%;width:15%') +
-                    sticker(DAISY, 'right:-1%;bottom:15%;width:14%') +
-                    sticker(STAR, 'left:45%;top:-4%;width:11%') +
-                    sticker(HEART, 'left:1%;bottom:22%;width:9%') +
-                    '<i class="hb-washi" style="right:-3%;top:9%;rotate:24deg"></i>' +
+                return sticker(FLOWER, 'left:-2%;top:2%;width:12%') +
+                    sticker(STAR, 'right:21%;top:-3%;width:10%') +
+                    sticker(DAISY, 'right:-2%;bottom:2%;width:12%') +
+                    sticker(HEART, 'left:3%;bottom:27%;width:7.5%') +
+                    '<i class="hb-washi" style="right:-3%;top:26%;rotate:28deg"></i>' +
                     '<div class="hb-note sc-hand">' + (lang === 'en' ? 'today is<br>a good day' : 'bugün güzel<br>bir gün') + '</div>';
             }
         },
@@ -96,20 +97,20 @@
                     text: { tr: 'Çıkartmalar, washi bantlar ve notlar. Fotoğraflarını polaroid ya da bantlı çerçeveyle yapıştır.', en: 'Stickers, washi tape and notes. Stick your photos on with a polaroid or tape frame.' } },
                 { icon: icon('<rect x="3" y="4.5" width="13" height="15" rx="2.5"/><path d="M19 9.5h-1a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-6a2 2 0 0 0-2-2z" fill="var(--t6-bg)"/><path d="M8 16.5h3"/>'),
                     title: { tr: 'Her cihazda seninle', en: 'With you on every device' },
-                    text: { tr: 'Telefonda başladığın sayfaya tabletinde devam et. Ajandaların hesabınla eşitlenir.', en: 'Start a page on your phone and finish it on your tablet. Your planners sync with your account.' } }
+                    text: { tr: 'Tabletinde başladığın sayfaya telefonunda devam et. Ajandaların hesabınla eşitlenir.', en: 'Start a page on your tablet and finish it on your phone. Your planners sync with your account.' } }
             ]
         },
         screens: {
             title: { tr: 'Sayfalara göz at', en: 'Take a look inside' },
             sub: { tr: 'Aylık plandan alışkanlık takibine, hepsi aynı ajandada.', en: 'From the monthly plan to the habit tracker, all in one planner.' },
             items: [
-                { img: 3, caption: { tr: 'Haftalık sayfa', en: 'Weekly page' } },
-                { img: 2, caption: { tr: 'Aylık takvim', en: 'Monthly calendar' } },
-                { img: 4, caption: { tr: 'Alışkanlık takibi', en: 'Habit tracker' } },
-                { img: 5, caption: { tr: 'Yıllık takvim', en: 'Yearly calendar' } },
-                { img: 6, caption: { tr: 'Kapak seçimi', en: 'Choosing a cover' } },
-                { img: 7, caption: { tr: 'Ajanda rafı', en: 'Your shelf' } },
-                { img: 1, caption: { tr: 'Masandaki ajanda', en: 'On your desk' } }
+                { img: 'calendar', caption: { tr: 'Aylık takvim', en: 'Monthly calendar' } },
+                { img: 'turn', caption: { tr: 'Android tablette sayfa çevirme', en: 'Turning a page on an Android tablet' } },
+                { img: 'goals', caption: { tr: 'Aylık hedefler ve alışkanlık takibi', en: 'Monthly goals and habit tracker' } },
+                { img: 'year', caption: { tr: 'Yıllık takvim', en: 'Yearly calendar' } },
+                { img: 'fan', caption: { tr: 'Yelpaze gibi açılan sayfalar', en: 'Pages that fan open' } },
+                { img: 'cover', caption: { tr: 'Kapak seçimi', en: 'Choosing a cover' } },
+                { img: 'shelf', caption: { tr: 'Ajanda rafı', en: 'Your shelf' } }
             ]
         },
         extras: [
@@ -155,7 +156,7 @@
                 { q: { tr: 'Hibi Plus ile ne geliyor?', en: 'What does Hibi Plus add?' },
                     a: { tr: 'İstediğin kadar ajanda, tarihsiz ve akademik ajandalar, bütün sayfa paketleri ve fotoğraflarının buluta yedeklenmesi. Aylık ya da yıllık alabilir, mağaza ayarlarından istediğin zaman iptal edebilirsin.', en: 'As many planners as you like, undated and academic planners, every page pack and cloud backup for your photos. Choose monthly or yearly, and cancel any time in your store settings.' } },
                 { q: { tr: 'Hangi cihazlarda çalışıyor?', en: 'Which devices does it work on?' },
-                    a: { tr: 'iPhone, iPad ve Android telefon ile tabletlerde. iPhone ve iPad için iOS 15 veya üzeri gerekir.', en: 'iPhone, iPad, and Android phones and tablets. iPhone and iPad need iOS 15 or later.' } },
+                    a: { tr: 'iPad ve Android tabletlerde, iPhone ve Android telefonlarda. iPad ve iPhone için iOS 15 veya üzeri gerekir.', en: 'iPad and Android tablets, iPhone and Android phones. iPad and iPhone need iOS 15 or later.' } },
                 { q: { tr: 'Apple Pencil şart mı?', en: 'Do I need an Apple Pencil?' },
                     a: { tr: 'Hayır, parmağınla da yazıp çizebilirsin. İstersen klavyeyle el yazısı görünümlü notlar da ekleyebilirsin.', en: 'No, you can write and draw with your finger too. You can also type notes that look handwritten.' } },
                 { q: { tr: 'Ajandalarım cihazlar arasında eşitleniyor mu?', en: 'Do my planners sync between devices?' },

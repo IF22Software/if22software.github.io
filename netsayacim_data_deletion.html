@@ -1,62 +1,66 @@
 <!DOCTYPE html>
-<html lang="tr">
+<html lang="tr" data-theme="dark">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Net Sayacım — Hesap ve Veri Silme</title>
-  <style>
-    :root { color-scheme: light dark; }
-    * { box-sizing: border-box; }
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      line-height: 1.65;
-      max-width: 720px;
-      margin: 0 auto;
-      padding: 32px 20px 64px;
-      color: #1c1c22;
-      background: #ffffff;
-    }
-    h1 { font-size: 1.6rem; margin-bottom: 4px; }
-    h2 { font-size: 1.15rem; margin-top: 32px; }
-    .muted { color: #6b6b76; font-size: 0.9rem; }
-    a { color: #b8860b; }
-    ol, ul { padding-left: 20px; }
-    li { margin: 6px 0; }
-    code { background: rgba(0,0,0,0.06); padding: 1px 6px; border-radius: 6px; }
-    .card {
-      border: 1px solid rgba(0,0,0,0.1);
-      border-radius: 12px;
-      padding: 16px 20px;
-      margin-top: 16px;
-    }
-    @media (prefers-color-scheme: dark) {
-      body { color: #e8e8ee; background: #16161c; }
-      .muted { color: #9a9aa6; }
-      .card { border-color: rgba(255,255,255,0.12); }
-      code { background: rgba(255,255,255,0.1); }
-    }
-  </style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hesap ve Veri Silme — Net Sayacım | IF22 Software</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400..800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <script>try{document.documentElement.setAttribute('data-theme',localStorage.getItem('if22-theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'))}catch(e){}</script>
+    <script>document.documentElement.setAttribute('lang', localStorage.getItem('if22-lang') || 'tr');</script>
+    <script src="i18n.js" defer></script>
 </head>
 <body>
-  <h1>Hesap ve Veri Silme</h1>
-  <p class="muted">Net Sayacım uygulaması — Geliştirici: IF22 Software</p>
 
+    <header class="site-header">
+        <div class="nav-inner">
+            <a href="index.html" class="logo">IF22 Software</a>
+            <nav>
+                <ul class="nav-links">
+                    <li><a href="index.html" data-i18n="nav.home">Ana Sayfa</a></li>
+                    <li><a href="apps.html" data-i18n="nav.apps">Uygulamalar</a></li>
+                    <li><a href="team.html" data-i18n="nav.team">Ekibimiz</a></li>
+                    <li><a href="contact.html" data-i18n="nav.contact">İletişim</a></li>
+                </ul>
+            </nav>
+            <div class="nav-controls">
+                <button class="lang-toggle" id="langToggle">EN</button>
+                <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
+                    <svg id="iconSun" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+                    </svg>
+                    <svg id="iconMoon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none">
+                        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <h1 class="page-title">Hesap ve Veri Silme</h1>
+        <p class="page-meta">Net Sayacım uygulaması — Geliştirici: IF22 Software</p>
+
+        <div class="prose" id="content">
   <p>
     Bu sayfa, <strong>Net Sayacım</strong> (geliştirici <strong>IF22 Software</strong>)
     kullanıcılarının hesaplarını ve hesaplarına bağlı tüm verileri nasıl
     silebileceğini açıklar.
   </p>
 
+  <section>
   <h2>1. Uygulama içinden silme (önerilen)</h2>
-  <div class="card">
-    <ol>
+      <ol>
       <li>Net Sayacım uygulamasını aç ve hesabınla giriş yap.</li>
       <li><strong>Profil</strong> sekmesine git.</li>
       <li><strong>Hesabı Sil</strong> seçeneğine dokun.</li>
       <li>Onayladığında hesabın ve tüm verilerin <strong>kalıcı olarak</strong> silinir. Bu işlem geri alınamaz.</li>
     </ol>
-  </div>
+  </section>
 
+  <section>
   <h2>2. E-posta ile talep</h2>
   <p>
     Uygulamaya erişemiyorsan, hesabını silmek için
@@ -64,7 +68,9 @@
     hesabına kayıtlı e-posta adresinden bir silme talebi gönderebilirsin.
     Talebini en geç <strong>30 gün</strong> içinde işleme alırız.
   </p>
+  </section>
 
+  <section>
   <h2>3. Silinen veriler</h2>
   <p>Hesap silindiğinde aşağıdaki verilerin <strong>tamamı kalıcı olarak silinir</strong>:</p>
   <ul>
@@ -74,7 +80,9 @@
     <li>Kaydettiğin sorular, klasörler ve yüklediğin fotoğraflar</li>
     <li>Sınav profillerin ve tüm uygulama içi içeriğin</li>
   </ul>
+  </section>
 
+  <section>
   <h2>4. Saklanan veriler ve süreler</h2>
   <p>
     Satın alma ve abonelik kayıtları, yasal ve muhasebe yükümlülükleri gereği
@@ -84,8 +92,32 @@
     tamamen silinir.
   </p>
 
-  <p class="muted" style="margin-top:32px">
+  <p>
     Sorularınız için: <a href="mailto:if22dev@gmail.com">if22dev@gmail.com</a>
   </p>
+  </section>
+        </div>
+    </main>
+
+    <footer>
+        <div class="footer-inner">
+            <p data-i18n="footer.rights">© 2026 IF22 Software. Tüm hakları saklıdır.</p>
+            <a href="apps.html" data-i18n="footer.privacy">Gizlilik Politikaları</a>
+        </div>
+    </footer>
+
+    <script>
+        const html = document.documentElement;
+        const iconSun = document.getElementById('iconSun'), iconMoon = document.getElementById('iconMoon');
+        function applyTheme(t) { html.setAttribute('data-theme', t); localStorage.setItem('if22-theme', t); iconSun.style.display = t==='dark'?'block':'none'; iconMoon.style.display = t==='light'?'block':'none'; }
+        applyTheme(localStorage.getItem('if22-theme') || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'));
+        document.getElementById('themeToggle').addEventListener('click', () => applyTheme(html.getAttribute('data-theme')==='dark'?'light':'dark'));
+
+        const observer = new IntersectionObserver(entries => entries.forEach(e => { if(e.isIntersecting) e.target.classList.add('visible'); }), { threshold: 0.08 });
+        document.querySelectorAll('.lang-block > p, .lang-block > section').forEach(el => {
+            el.classList.add('reveal');
+            observer.observe(el);
+        });
+    </script>
 </body>
 </html>
