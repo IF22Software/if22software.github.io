@@ -1,5 +1,6 @@
 /* App catalogue (sorted newest first by `added` at the bottom) — drives the floating logos (index), the grid (apps) and the detail pages (app.html?app=…).
-   Screenshots live in screens/<id>/1.jpg … <screens>.jpg (pulled from the App Store listing). */
+   Screenshots live in screens/<id>/1.jpg … <screens>.jpg (pulled from the App Store listing).
+   Apps with `showcase` use the soft page instead: showcase/<id>/page.js + a palette in showcase.css. */
 window.IF22_APPS = [
     {
         id: 'pairplot',
@@ -45,15 +46,11 @@ window.IF22_APPS = [
             tr: 'Sayfaları parmağınla çevirdiğin, kalemle yazıp çizdiğin, kapağını ve kâğıdını kendin seçtiğin bir dijital ajanda. Günlük planların, hedeflerin, notların ve anıların tek bir rafta.',
             en: 'A digital planner where you turn pages with your finger, write and draw with a pen, and pick your own cover and paper. Your daily plans, goals, notes and memories, all on one shelf.'
         },
-        features: {
-            tr: ['Kâğıt gibi kıvrılan, sesli sayfa çevirme', 'Apple Pencil ile doğal el yazısı', 'Yıllık, aylık ve haftalık planlar', 'Alışkanlık ve su takibi', 'Çıkartma, washi bant ve polaroid fotoğraflar', 'Tüm cihazlarda eşitleme'],
-            en: ['Page turns that curl like paper, with sound', 'Natural handwriting with Apple Pencil', 'Yearly, monthly and weekly plans', 'Habit and water tracking', 'Stickers, washi tape and polaroid photos', 'Sync across all your devices']
-        },
         links: {
             appstore: 'https://apps.apple.com/tr/app/hibi-%E6%97%A5%E3%80%85-dijital-ajanda/id6825963069',
             play: 'https://play.google.com/store/apps/details?id=com.if22software.hibi'
         },
-        screens: 7,
+        showcase: { fonts: 'https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Jost:wght@400..600&display=swap' },
         legal: [
             { key: 'privacy', href: 'hibi_privacy_policy.html' },
             { key: 'terms', href: 'hibi_terms.html' },

@@ -9,9 +9,25 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="showcase.css">
     <script src="site.js" defer></script>
     <script src="i18n.js" defer></script>
-    <script src="apps-data.js" defer></script>
+    <script src="showcase.js" defer></script>
+    <script src="apps-data.js"></script>
+    <script>
+    // Apps with their own showcase get the soft look before first paint.
+    (function () {
+        var id = new URLSearchParams(location.search).get('app');
+        var app = window.IF22_APPS.filter(function (a) { return a.id === id; })[0];
+        if (!app || !app.showcase) return;
+        document.documentElement.classList.add('soft');
+        document.documentElement.setAttribute('data-app', app.id);
+        var fonts = document.createElement('link');
+        fonts.rel = 'stylesheet';
+        fonts.href = app.showcase.fonts;
+        document.head.appendChild(fonts);
+    }());
+    </script>
     <style>
         .back {
             display: inline-block; margin: 32px 0 20px;
@@ -232,8 +248,22 @@
             page.innerHTML = html;
         }
 
-        render();
-        document.addEventListener('if22:lang', render);
+        function start(draw) {
+            draw();
+            document.addEventListener('if22:lang', draw);
+        }
+
+        if (app && app.showcase) {
+            document.title = app.name + ' | IF22 Software';
+            var content = document.createElement('script');
+            content.src = 'showcase/' + app.id + '/page.js';
+            content.onload = function () {
+                start(function () { window.if22Showcase.render(page, app, apps); });
+            };
+            document.body.appendChild(content);
+        } else {
+            start(render);
+        }
     });
     </script>
 </body>
