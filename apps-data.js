@@ -1,6 +1,5 @@
-/* App catalogue (sorted newest first by `added` at the bottom) — drives the floating logos (index), the grid (apps) and the detail pages (app.html?app=…).
-   Screenshots live in screens/<id>/1.jpg … <screens>.jpg (pulled from the App Store listing).
-   Apps with `showcase` have a full page: showcase/<id>/page.js + style.css. */
+/* App catalogue (sorted newest first by `added` at the bottom): drives the floating logos (index), the grid (apps)
+   and the app pages. Each app lives at /<id>/; its content is in <id>/page.js. Pawfect Time has its own standalone page. */
 window.IF22_APPS = [
     {
         id: 'pairplot',
@@ -19,7 +18,6 @@ window.IF22_APPS = [
             en: 'Build a shared film and TV list with your partner. Whatever one of you adds, the other sees instantly; scores stay hidden until you have both rated, then open together.'
         },
         links: {},
-        showcase: { fonts: 'https://fonts.googleapis.com/css2?family=Figtree:wght@400..700&family=Oswald:wght@500..600&display=swap' },
         legal: [
             { key: 'privacy', href: 'pairplot_privacy_policy.html' },
             { key: 'terms', href: 'pairplot_terms.html' },
@@ -46,7 +44,6 @@ window.IF22_APPS = [
             appstore: 'https://apps.apple.com/tr/app/hibi-%E6%97%A5%E3%80%85-dijital-ajanda/id6825963069',
             play: 'https://play.google.com/store/apps/details?id=com.if22software.hibi'
         },
-        showcase: { fonts: 'https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Jost:wght@400..600&display=swap' },
         legal: [
             { key: 'privacy', href: 'hibi_privacy_policy.html' },
             { key: 'terms', href: 'hibi_terms.html' },
@@ -64,25 +61,7 @@ window.IF22_APPS = [
         tagline: {
             tr: 'Evcil dostlarının bakımı, tek yerde.',
             en: 'All your pets\' care in one place.'
-        },
-        desc: {
-            tr: 'Mama, kum ve bakım görevleri, ilaç dozları, aşılar, kilo takibi ve günlük; zamanında hatırlatmalar. Verilerin yalnızca cihazında ve kendi iCloud\'unda.',
-            en: 'Feeding, litter and grooming tasks, medication doses, vaccinations, weight tracking and a diary, with timely reminders. Your data stays on your device and in your own iCloud.'
-        },
-        features: {
-            tr: ['Mama, kum ve bakım görevleri', 'İlaç dozları ve aşı takvimi', 'Kilo takibi ve günlük', 'Zamanında hatırlatmalar', 'Ailenle paylaş', 'Widget, Apple Watch ve Siri'],
-            en: ['Feeding, litter and grooming tasks', 'Medication doses and vaccinations', 'Weight tracking and a diary', 'Timely reminders', 'Share with your family', 'Widgets, Apple Watch and Siri']
-        },
-        links: {
-            appstore: 'https://apps.apple.com/app/pawfect-time/id6827670572'
-        },
-        screens: 6,
-        legal: [
-            { key: 'privacy', href: 'pawfecttime_privacy_policy.html' },
-            { key: 'terms', href: 'pawfecttime_terms.html' },
-            { key: 'deletion', href: 'pawfecttime_data_deletion.html', label: 'apps.dataDeletion' },
-            { key: 'site', href: 'pawfecttime/', label: 'apps.pawfecttime.site' }
-        ]
+        }
     },
     {
         id: 'netsayacim',
@@ -104,7 +83,6 @@ window.IF22_APPS = [
             appstore: 'https://apps.apple.com/tr/app/net-sayac%C4%B1m-s%C4%B1nav-takibi/id6783307079',
             play: 'https://play.google.com/store/apps/details?id=com.if22software.net_sayacim'
         },
-        showcase: { fonts: 'https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&display=swap' },
         legal: [
             { key: 'privacy', href: 'netsayacim_privacy_policy.html' },
             { key: 'terms', href: 'netsayacim_terms.html' },
@@ -130,7 +108,6 @@ window.IF22_APPS = [
         links: {
             appstore: 'https://apps.apple.com/tr/app/pomoquest/id6764025307'
         },
-        showcase: { fonts: 'https://fonts.googleapis.com/css2?family=Jersey+10&display=swap' },
         legal: [
             { key: 'privacy', href: 'pomoquest_privacy_policy.html' }
         ]
@@ -154,7 +131,6 @@ window.IF22_APPS = [
         links: {
             appstore: 'https://apps.apple.com/tr/app/spendwise-harcama-takibi/id6767567712'
         },
-        showcase: { fonts: 'https://fonts.googleapis.com/css2?family=Figtree:wght@400..700&display=swap' },
         legal: [
             { key: 'privacy', href: 'spendwise_privacy_policy.html' },
             { key: 'terms', href: 'spendwise_terms.html' }
@@ -179,7 +155,6 @@ window.IF22_APPS = [
         links: {
             appstore: 'https://apps.apple.com/tr/app/dream-oracle-r%C3%BCya-kahini/id6759988615'
         },
-        showcase: { fonts: 'https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Poppins:wght@400;500;600;700&display=swap' },
         legal: [
             { key: 'privacy', href: 'https://docs.google.com/document/u/2/d/e/2PACX-1vSI9sQMsHO62MEwDjXHwFXK-LKktwKJ1ZGJ9RWYuU6cbdVOMV4fRl_Cix9upjBhRHihJ8L7-PS8oJds/pub' }
         ]
@@ -202,7 +177,6 @@ window.IF22_APPS = [
         },
         features: { tr: [], en: [] },
         links: {},
-        showcase: { fonts: 'https://fonts.googleapis.com/css2?family=Comfortaa:wght@700&display=swap' },
         legal: [
             { key: 'privacy', href: 'checkmybite_privacy_policy.html' },
             { key: 'terms', href: 'checkmybite_terms.html' }
@@ -226,7 +200,6 @@ window.IF22_APPS = [
         },
         features: { tr: [], en: [] },
         links: {},
-        showcase: { fonts: 'https://fonts.googleapis.com/css2?family=Pacifico&family=Quicksand:wght@500..700&display=swap' },
         legal: [
             { key: 'privacy', href: 'giftie_privacy_policy.html' }
         ]

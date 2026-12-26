@@ -141,7 +141,7 @@
         apps.forEach(function (app) {
             var el = document.createElement('a');
             el.className = 'floater';
-            el.href = 'app.html?app=' + app.id;
+            el.href = app.id + '/';
             el.style.background = app.color;
             el.setAttribute('aria-label', app.name);
             el.draggable = false;

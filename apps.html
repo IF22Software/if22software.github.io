@@ -113,7 +113,7 @@
                 var badge = a.status === 'live'
                     ? '<span class="badge badge-live">' + esc(i18n.t('apps.live')) + '</span>'
                     : '<span class="badge badge-soon">' + esc(i18n.t('apps.soon')) + '</span>';
-                return '<a class="app-card box" href="app.html?app=' + a.id + '">' +
+                return '<a class="app-card box" href="' + a.id + '/">' +
                     '<div class="top" style="--app-color:' + a.color + '">' + tile + '</div>' +
                     '<div class="body">' +
                         '<div class="name"><h2>' + esc(a.name) + '</h2>' + badge + '</div>' +

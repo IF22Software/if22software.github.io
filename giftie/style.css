@@ -1,0 +1,86 @@
+/* Giftie: wrapping paper, ribbon and confetti. */
+html[data-app="giftie"] {
+    --font: 'Quicksand', system-ui, sans-serif; --head-weight: 700;
+    --hand: 'Pacifico', cursive; --hand-size: 0.92em;
+    --bg: #FFF6F1;
+    --blob: #FFDDBE; --blob-2: #FBD5DE;
+    --card: #FFFFFF; --card-muted: #FFEDE4;
+    --text: #3A1C2A; --body: #75525F; --accent: #C93A63; --accent-2: #C93A63;
+    --divider: #F7E0DA; --store-bg: #3A1C2A;
+    --c1: #E5527A; --c2: #F08A35; --c3: #2FA58D; --c4: #8A62D6; --c5: #3E8FD0; --c6: #C9962A;
+    --shadow: 0 10px 30px rgba(140,50,60,0.10), 0 2px 6px rgba(140,50,60,0.06);
+    --shadow-lg: 0 30px 60px rgba(140,50,60,0.22), 0 8px 18px rgba(140,50,60,0.10);
+}
+html[data-app="giftie"][data-theme="dark"] {
+    --bg: #1C1016;
+    --blob: #3D2417; --blob-2: #3A1825;
+    --card: #2B1A22; --card-muted: #3D2731;
+    --text: #FBEDEF; --body: #D0B1BA; --accent: #FF9DB5; --accent-2: #FF9DB5;
+    --divider: #402A34; --store-bg: #FBEDEF; --store-fg: #3A1C2A;
+    --shadow: 0 10px 30px rgba(0,0,0,0.34), 0 2px 6px rgba(0,0,0,0.22);
+    --shadow-lg: 0 30px 60px rgba(0,0,0,0.5), 0 8px 18px rgba(0,0,0,0.3);
+}
+html[data-app="giftie"] h1 .sc-hand { line-height: 1.35; font-weight: 400; }
+
+.gf-gift { position: absolute; inset: 4% 8%; filter: drop-shadow(0 26px 28px rgba(140,50,60,0.26)); }
+.gf-gift svg { display: block; width: 100%; height: 100%; }
+.gf-tag { position: absolute; z-index: 4; padding: 10px 20px 10px 36px; border-radius: 26px 12px 12px 26px; background: var(--card); box-shadow: var(--shadow-lg); font-weight: 700; }
+.gf-tag::before { content: ''; position: absolute; left: 14px; top: 50%; width: 11px; height: 11px; margin-top: -5.5px; border-radius: 50%; background: var(--k); }
+
+.gf-pick { text-align: center; }
+.gf-pick .sc-chips { justify-content: center; }
+/* The hero is a wrapped present: patterned paper, a gold ribbon and a gift tag */
+html[data-app="giftie"] { --paper: #BF2F5A; --gold: #F7C25A; }
+html[data-app="giftie"][data-theme="dark"] { --paper: #74193A; --gold: #D9A23E; }
+html[data-app="giftie"] .sc-hero {
+    padding-bottom: 104px;
+    background: radial-gradient(circle, rgba(255,255,255,0.32) 5px, transparent 5.6px) 0 0 / 56px 56px, radial-gradient(circle, rgba(255,255,255,0.14) 9px, transparent 9.6px) 28px 28px / 56px 56px, var(--paper);
+}
+html[data-app="giftie"] .sc-hero .sc-blob, html[data-app="giftie"] .sc-hero > .sc-motif { display: none; }
+html[data-app="giftie"] :is(.sc-hero, .sc-final)::after { content: ''; position: absolute; z-index: -1; left: 0; right: 0; bottom: 0; height: 34px; background: linear-gradient(rgba(255,255,255,0.35) 0 4px, transparent 4px 30px, rgba(0,0,0,0.12) 30px), var(--gold); }
+@media (min-width: 940px) { html[data-app="giftie"] .sc-hero::before { content: ''; position: absolute; z-index: -1; top: 0; bottom: 0; left: calc(50% + min(24vw, 285px)); width: 92px; translate: -50% 0; background: linear-gradient(90deg, rgba(255,255,255,0.35) 0 5px, transparent 5px 87px, rgba(0,0,0,0.12) 87px), var(--gold); } }
+html[data-app="giftie"] .sc-back { color: #fff; }
+html[data-app="giftie"] .sc-hero-grid > :first-child { position: relative; padding: 78px clamp(24px, 4vw, 50px) 44px; rotate: -1.4deg; border-radius: 34px; background: var(--card); box-shadow: 0 26px 44px rgba(70,5,30,0.34); }
+html[data-app="giftie"] .sc-hero-grid > :first-child::before { content: ''; position: absolute; left: 50%; top: 24px; width: 28px; height: 28px; translate: -50% 0; border-radius: 50%; background: var(--paper); box-shadow: 0 0 0 6px var(--gold), inset 0 3px 5px rgba(0,0,0,0.3); }
+html[data-app="giftie"] .sc-hero h1 { font-size: clamp(2.2rem, 4.8vw, 3.5rem); }
+html[data-app="giftie"] :is(.sc-head, .sc-final) { --head-font: var(--hand); }
+html[data-app="giftie"] :is(.sc-head, .sc-final) h2 { font: 400 clamp(1.9rem, 4.6vw, 2.9rem)/1.45 var(--hand); letter-spacing: 0; color: var(--accent); }
+
+/* Features are three presents with a lid and a bow */
+html[data-app="giftie"] .sc-features { padding-top: 84px; gap: 40px; }
+html[data-app="giftie"] .sc-card { --lidcolor: #E5527A; overflow: visible; padding: 66px 28px 36px; border-radius: 6px 6px 18px 18px; background: var(--wrap); color: #3A1C2A; text-align: center; }
+html[data-app="giftie"] .sc-card p { color: #6B4553; }
+html[data-app="giftie"] .sc-card:nth-child(1) { --wrap: #FFDCE4; }
+html[data-app="giftie"] .sc-card:nth-child(2) { --wrap: #FFE5C8; --lidcolor: #F08A35; }
+html[data-app="giftie"] .sc-card:nth-child(3) { --wrap: #CFEFE6; --lidcolor: #2FA58D; }
+html[data-app="giftie"] .sc-card::before { content: ''; position: absolute; left: -11px; right: -11px; top: -22px; height: 48px; border-radius: 10px; background: linear-gradient(transparent 38px, rgba(0,0,0,0.12) 38px), var(--lidcolor); }
+html[data-app="giftie"] .sc-card::after { content: ''; position: absolute; left: 50%; top: -70px; width: 132px; height: 56px; translate: -50% 0; background: radial-gradient(ellipse 30px 21px at 33px 28px, transparent 52%, var(--lidcolor) 54% 98%, transparent), radial-gradient(ellipse 30px 21px at 99px 28px, transparent 52%, var(--lidcolor) 54% 98%, transparent); }
+html[data-app="giftie"] .sc-card .sc-ic.sc-ic { position: absolute; z-index: 1; left: 50%; top: -76px; width: 72px; height: 72px; margin: 0; translate: -50% 0; border: 5px solid var(--lidcolor); border-radius: 50%; background: #fff; color: #3A1C2A; }
+html[data-app="giftie"] .sc-ic svg { width: 32px; height: 32px; }
+html[data-app="giftie"] .sc-card-motif { display: none; }
+@media (max-width: 960px) { html[data-app="giftie"] .sc-features { grid-template-columns: 1fr; gap: 116px; max-width: 520px; padding-inline: 32px; } }
+
+/* Boxes to unwrap */
+.gf-ideas { display: grid; gap: 34px; margin-top: 122px; list-style: none; grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr)); }
+.gf-ideas button {
+    position: relative; display: grid; place-items: center; width: 100%; min-height: 190px; padding: 40px 24px 24px; border: 0; border-radius: 6px 6px 18px 18px; cursor: pointer;
+    background: linear-gradient(90deg, transparent calc(50% - 15px), var(--bow) calc(50% - 15px) calc(50% + 15px), transparent calc(50% + 15px)), var(--wrap); color: #3A1C2A; box-shadow: var(--shadow); font-weight: 700; font-size: 1.15rem; line-height: 1.35;
+}
+.gf-ideas li:nth-child(1) { --bow: #E5527A; --wrap: #FFDCE4; }
+.gf-ideas li:nth-child(2) { --bow: #F08A35; --wrap: #FFE5C8; }
+.gf-ideas li:nth-child(3) { --bow: #2FA58D; --wrap: #CFEFE6; }
+.gf-ask { padding: 8px 24px; border-radius: 999px; background: #fff; }
+.gf-lid { position: absolute; left: -10px; right: -10px; top: -26px; height: 50px; border-radius: 10px; background: linear-gradient(transparent 40px, rgba(0,0,0,0.12) 40px), var(--bow); transform-origin: 0 100%; transition: rotate 0.35s ease, translate 0.35s ease; }
+.gf-lid::before { content: ''; position: absolute; left: 50%; bottom: 100%; width: 116px; height: 44px; translate: -50% 5px; background: radial-gradient(ellipse 28px 20px at 29px 23px, transparent 48%, var(--bow) 50% 98%, transparent), radial-gradient(ellipse 28px 20px at 87px 23px, transparent 48%, var(--bow) 50% 98%, transparent), radial-gradient(circle at 58px 26px, var(--bow) 10px, transparent 10.6px); }
+.gf-ideas button:hover .gf-lid { translate: 0 -5px; rotate: -2deg; }
+.gf-ideas [aria-expanded="true"] { background: var(--wrap); cursor: default; }
+.gf-ideas [aria-expanded="true"] .gf-lid { translate: 0 -20px; rotate: -9deg; }
+.gf-ideas [aria-expanded="true"] .gf-ask { display: none; }
+@media (max-width: 760px) { .gf-ideas { gap: 78px; max-width: 420px; margin-inline: auto; } }
+
+/* Party flags over the closing section */
+html[data-app="giftie"] .sc-final { padding-top: 150px; padding-bottom: 110px; }
+html[data-app="giftie"] .sc-final::before {
+    content: ''; position: absolute; left: 0; right: 0; top: 20px; height: 61px;
+    background: linear-gradient(var(--text), var(--text)) 0 0 / 100% 3px no-repeat, url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='66'%3E%3Cpath fill='%23E5527A' d='M4 0h52L30 58z'/%3E%3Cpath fill='%23F7C25A' d='M64 0h52L90 58z'/%3E%3Cpath fill='%232FA58D' d='M124 0h52l-26 58z'/%3E%3Cpath fill='%238A62D6' d='M184 0h52l-26 58z'/%3E%3C/svg%3E") 50% 0 repeat-x;
+}

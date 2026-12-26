@@ -1,101 +1,20 @@
 <!DOCTYPE html>
-<html lang="tr" data-theme="light">
+<html lang="tr">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>IF22 Software</title>
-    <script>try{document.documentElement.setAttribute('data-theme',localStorage.getItem('if22-theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'))}catch(e){}</script>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400..800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="style.css">
-    <link rel="stylesheet" href="showcase.css">
-    <script src="site.js" defer></script>
-    <script src="i18n.js" defer></script>
-    <script src="showcase.js" defer></script>
+    <meta name="robots" content="noindex">
     <script src="apps-data.js"></script>
     <script>
-    // Set the app's palette before first paint.
+    // Old app links (app.html?app=<id>) now live at /<id>/.
     (function () {
         var id = new URLSearchParams(location.search).get('app');
-        var app = window.IF22_APPS.filter(function (a) { return a.id === id; })[0];
-        if (!app) return;
-        document.documentElement.setAttribute('data-app', app.id);
-        document.documentElement.style.setProperty('--app-color', app.color);
-        if (!app.showcase) return;
-        [app.showcase.fonts, 'showcase/' + app.id + '/style.css'].forEach(function (href) {
-            var link = document.createElement('link');
-            link.rel = 'stylesheet';
-            link.setAttribute('blocking', 'render');
-            link.href = href;
-            document.head.appendChild(link);
-        });
+        var known = window.IF22_APPS.some(function (a) { return a.id === id; });
+        location.replace(known ? id + '/' : 'apps.html');
     }());
     </script>
 </head>
 <body>
-
-    <header class="site-header">
-        <div class="nav-inner">
-            <a href="index.html" class="logo">IF22 Software</a>
-            <nav>
-                <ul class="nav-links">
-                    <li><a href="index.html" data-i18n="nav.home">Ana Sayfa</a></li>
-                    <li><a href="apps.html" class="active" data-i18n="nav.apps">Uygulamalar</a></li>
-                    <li><a href="team.html" data-i18n="nav.team">Ekibimiz</a></li>
-                    <li><a href="contact.html" data-i18n="nav.contact">İletişim</a></li>
-                </ul>
-            </nav>
-            <div class="nav-controls">
-                <button class="lang-toggle" id="langToggle">EN</button>
-                <button class="theme-toggle" id="themeToggle" aria-label="Tema değiştir">
-                    <svg id="iconSun" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
-                    <svg id="iconMoon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="display:none"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
-                </button>
-            </div>
-        </div>
-    </header>
-
-    <main>
-        <div id="page"></div>
-    </main>
-
-    <footer>
-        <div class="footer-inner">
-            <p data-i18n="footer.rights">© 2026 IF22 Software. Tüm hakları saklıdır.</p>
-            <a href="contact.html" data-i18n="nav.contact">İletişim</a>
-        </div>
-    </footer>
-
-    <script>
-    document.addEventListener('DOMContentLoaded', function () {
-        'use strict';
-        var page = document.getElementById('page');
-        var apps = window.IF22_APPS;
-        var id = new URLSearchParams(location.search).get('app');
-        var app = apps.filter(function (a) { return a.id === id; })[0];
-
-        function notFound() {
-            var t = window.if22i18n.t;
-            page.innerHTML = '<div class="wrap"><div class="page-head"><h1></h1><p><a href="apps.html"></a></p></div></div>';
-            page.querySelector('h1').textContent = t('app.notfound');
-            page.querySelector('a').textContent = t('app.back');
-        }
-        function start(draw) {
-            draw();
-            document.addEventListener('if22:lang', draw);
-        }
-        function drawApp() { window.if22Showcase.render(page, app, apps); }
-
-        if (!app) return start(notFound);
-        document.title = app.name + ' | IF22 Software';
-        if (!app.showcase) return start(drawApp);
-
-        var content = document.createElement('script');
-        content.src = 'showcase/' + app.id + '/page.js';
-        content.onload = function () { start(drawApp); };
-        document.body.appendChild(content);
-    });
-    </script>
+    <p><a href="apps.html">Uygulamalar</a></p>
 </body>
 </html>

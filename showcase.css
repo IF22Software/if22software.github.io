@@ -1,11 +1,12 @@
-/* App pages (app.html). The layout is shared; the palette comes from the app's color,
-   or from showcase/<id>/style.css when it has a full showcase. */
+/* App pages (/<id>/). The layout is shared; the palette and card style come from <id>/style.css. */
 
 html[data-app] {
     --blob: color-mix(in srgb, var(--app-color) 38%, var(--bg));
     --blob-2: color-mix(in srgb, var(--app-color) 20%, var(--bg));
     --head-font: var(--font);
     --hand-size: 1.16em;
+    --motif: color-mix(in srgb, var(--accent) 13%, var(--bg));
+    --card-motif: color-mix(in srgb, var(--accent) 9%, var(--card));
     --header: color-mix(in srgb, var(--bg) 84%, transparent);
     /* An app names six accent colors (--c1…--c6); the icon tints follow from them. */
     --t1-bg: color-mix(in srgb, var(--c1, var(--app-color)) 17%, var(--card)); --t1-fg: color-mix(in srgb, var(--c1, var(--app-color)) 68%, var(--text));
@@ -25,12 +26,31 @@ html { scroll-behavior: smooth; }
 #page { overflow: clip; }
 #page :is(h1, h2, h3) { font-family: var(--head-font); }
 .sc-wrap { width: 100%; max-width: 1120px; margin: 0 auto; padding: 0 20px; }
-.sc-section { position: relative; padding: clamp(48px, 7vw, 80px) 0; }
+.sc-section { position: relative; isolation: isolate; padding: clamp(48px, 7vw, 80px) 0; }
 .sc-head { max-width: 680px; margin: 0 auto 44px; padding: 0 20px; text-align: center; }
 .sc-kicker { font-weight: 600; font-size: 0.95rem; color: var(--accent-2); }
 .sc-head h2, .sc-final h2 { font-size: clamp(1.9rem, 4.4vw, 2.9rem); font-weight: var(--head-weight); line-height: 1.12; letter-spacing: -0.015em; text-wrap: balance; }
 .sc-head p { margin-top: 12px; color: var(--body); font-size: 1.125rem; text-wrap: balance; }
 .sc-hand { font-family: var(--hand); font-weight: 700; color: var(--accent); font-size: var(--hand-size); line-height: 0.9; letter-spacing: 0; }
+
+/* ── Background silhouettes ── */
+.sc-motif { --cut: var(--bg); position: absolute; z-index: -1; color: var(--motif); pointer-events: none; }
+.sc-motif svg, .sc-card-motif svg { display: block; width: 100%; height: auto; }
+.sc-motif.m0 { left: 3%; top: 56px; width: 112px; rotate: -16deg; }
+.sc-motif.m1 { right: 4%; top: 34%; width: 138px; rotate: 14deg; }
+.sc-motif.m2 { left: 6%; bottom: 0; width: 88px; rotate: 12deg; }
+.sc-motif.m3 { right: 5%; top: 44px; width: 104px; rotate: -12deg; }
+.sc-motif.m4 { left: 1.5%; top: 46%; width: 126px; rotate: 18deg; }
+.sc-motif.m5 { right: 7%; bottom: 0; width: 92px; rotate: -9deg; }
+.sc-hero > .m0 { left: 42%; top: auto; bottom: 20px; }
+.sc-hero:has(.center) > .m0 { left: 5%; top: 90px; bottom: auto; }
+.sc-card-motif { --cut: var(--card); position: absolute; z-index: -1; right: -16px; bottom: -18px; width: 92px; rotate: -16deg; color: var(--card-motif); pointer-events: none; }
+@media (max-width: 700px) {
+    .sc-motif { scale: 0.62; }
+    .sc-hero > .sc-motif { display: none; }
+    .sc-motif:is(.m0, .m2, .m4) { left: -34px; }
+    .sc-motif:is(.m1, .m3, .m5) { right: -34px; }
+}
 
 /* ── Hero ── */
 .sc-hero { position: relative; isolation: isolate; padding: 28px 0 72px; }
@@ -66,8 +86,6 @@ html { scroll-behavior: smooth; }
 .sc-device.phone img { border-radius: 14.5% / 6.9%; }
 .sc-device.tablet { aspect-ratio: 1200 / 850; padding: 1.5%; border-radius: 4.6% / 6.5%; }
 .sc-device.tablet img { border-radius: 3.4% / 4.9%; }
-/* Store artwork that already carries its own frame and caption */
-.sc-device.poster { aspect-ratio: 600 / 1300; background: var(--card); border-radius: 9% / 4.2%; box-shadow: var(--shadow-lg); overflow: hidden; }
 
 .sc-stage { position: relative; width: 100%; max-width: 500px; height: 560px; margin: 0 auto; }
 .sc-stage .sc-device { position: absolute; width: 48%; }
@@ -93,11 +111,31 @@ html { scroll-behavior: smooth; }
     .sc-hero-grid:has(.tablet) { grid-template-columns: 1fr 1.2fr; }
     .sc-hero { padding-bottom: 96px; }
 }
+/* Hero variants: stage on the left, or everything centered above three phones */
+@media (min-width: 940px) {
+    .sc-hero-grid.flip { grid-template-columns: 1fr 1.05fr; }
+    .sc-hero-grid.flip > :first-child { order: 2; }
+    .sc-hero:has(.flip) .b1 { right: auto; left: -190px; }
+    .sc-hero:has(.flip) .b2 { left: auto; right: -160px; }
+}
+.sc-hero:has(.center) { padding-bottom: 0; overflow: clip; }
+.sc-hero:has(.center) .b1 { right: auto; left: 50%; translate: -50% 0; top: auto; bottom: -260px; width: 760px; height: 760px; }
+.sc-hero-grid.center { grid-template-columns: 1fr; gap: 40px; text-align: center; }
+.sc-hero-grid.center .sc-id { justify-content: center; text-align: left; }
+.sc-hero-grid.center .sc-lead { margin-inline: auto; }
+.sc-hero-grid.center :is(.sc-cta, .sc-notes) { justify-content: center; }
+.sc-hero-grid.center .sc-stage { max-width: 780px; height: clamp(330px, 46vw, 440px); }
+.sc-hero-grid.center .sc-device { width: 34%; }
+.sc-hero-grid.center .back { left: 3%; top: 16%; transform: rotate(-9deg); }
+.sc-hero-grid.center .front { right: 33%; top: 0; transform: none; }
+.sc-hero-grid.center .side { right: 3%; top: 16%; transform: rotate(9deg); }
+@media (max-width: 480px) { .sc-hero-grid.center .sc-stage { height: 300px; } }
+
 @media (max-width: 480px) { .sc-stage { height: 440px; } .sc-stage.logo { height: 320px; } }
 
 /* ── Features ── */
 .sc-features { display: grid; gap: 18px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr)); }
-.sc-card { position: relative; padding: 28px 26px; border-radius: 26px; background: var(--card); box-shadow: var(--shadow); }
+.sc-card { position: relative; isolation: isolate; overflow: hidden; padding: 28px 26px; border-radius: 26px; background: var(--card); box-shadow: var(--shadow); }
 .sc-card h3 { font-size: 1.3rem; font-weight: 600; line-height: 1.25; }
 .sc-card p { margin-top: 8px; color: var(--body); }
 .sc-ic { width: 54px; height: 54px; margin-bottom: 18px; border-radius: 17px; display: grid; place-items: center; }
@@ -108,11 +146,6 @@ html { scroll-behavior: smooth; }
 .sc-card:nth-child(6n+4) .sc-ic { background: var(--t5-bg); color: var(--t5-fg); }
 .sc-card:nth-child(6n+5) .sc-ic { background: var(--t4-bg); color: var(--t4-fg); }
 .sc-card:nth-child(6n+6) .sc-ic { background: var(--t6-bg); color: var(--t6-fg); }
-
-/* Short feature lines, for apps without a full showcase */
-.sc-lines { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); list-style: none; }
-.sc-lines li { display: flex; align-items: center; gap: 14px; padding: 18px 20px; border-radius: 20px; background: var(--card); box-shadow: var(--shadow); font-weight: 600; line-height: 1.4; }
-.sc-lines svg { flex: none; width: 36px; height: 36px; padding: 8px; border-radius: 12px; background: var(--blob); color: var(--text); }
 
 /* ── Screens ── */
 .sc-rail {
