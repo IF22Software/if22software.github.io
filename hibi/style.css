@@ -98,44 +98,6 @@ html[data-app="hibi"] body {
 .hb-shelf svg:nth-child(2), .hb-shelf svg:nth-child(4) { width: 15%; }
 [data-theme="dark"] .hb-shelf { border-color: #7A5236; }
 
-/* The hero is an open planner lying on a wooden desk */
-html[data-app="hibi"] .sc-hero {
-    padding-bottom: 84px;
-    background: repeating-linear-gradient(1deg, rgba(0,0,0,0.06) 0 2px, transparent 2px 15px, rgba(255,255,255,0.035) 15px 17px, transparent 17px 41px), linear-gradient(90deg, transparent 0 24.8%, rgba(0,0,0,0.16) 25%, transparent 25.2% 59.8%, rgba(0,0,0,0.16) 60%, transparent 60.2%), #8B5E3A;
-}
-html[data-app="hibi"][data-theme="dark"] .sc-hero { background-color: #452E20; }
-html[data-app="hibi"] .sc-hero .sc-blob, html[data-app="hibi"] .sc-hero > .sc-motif { display: none; }
-html[data-app="hibi"] .sc-back { color: #FFF6E6; }
-html[data-app="hibi"] .sc-hero-grid {
-    --line: rgba(94,122,170,0.13);
-    position: relative; margin-top: 20px; padding: 84px 24px 40px; border-radius: 12px;
-    background: repeating-linear-gradient(transparent 0 33px, var(--line) 33px 34px), var(--card);
-    box-shadow: 0 0 0 9px #7C3A33, 0 0 0 11px #64302A, 0 34px 50px rgba(30,15,5,0.42);
-}
-html[data-app="hibi"] .hb-rings {
-    position: absolute; left: 24px; right: 24px; top: -20px; height: 58px;
-    background: radial-gradient(circle at 50% 46px, #6B4A30 5px, transparent 5.6px) 50% 0 / 34px 58px repeat-x, linear-gradient(90deg, transparent 13px, #F4F0E6 13px 15px, #A39A8A 20px, transparent 20px) 50% 0 / 34px 48px repeat-x;
-}
-html[data-app="hibi"] .hb-tabs { display: none; }
-@media (min-width: 940px) {
-    html[data-app="hibi"] .sc-hero-grid {
-        grid-template-columns: 1fr 1.08fr; gap: 104px; padding: 58px 40px 62px 54px;
-        background: linear-gradient(90deg, transparent 43%, rgba(60,40,20,0.10) 47.6%, rgba(60,40,20,0.22) 48.2%, rgba(60,40,20,0.10) 48.8%, transparent 53.4%), repeating-linear-gradient(transparent 0 33px, var(--line) 33px 34px), var(--card);
-    }
-    html[data-app="hibi"] .hb-rings {
-        left: 48.2%; right: auto; top: 18px; bottom: 18px; width: 74px; height: auto; translate: -50% 0;
-        background: radial-gradient(circle at 9px 17px, #6B4A30 5px, transparent 5.6px) 0 0 / 74px 34px repeat-y, radial-gradient(circle at 65px 17px, #6B4A30 5px, transparent 5.6px) 0 0 / 74px 34px repeat-y, linear-gradient(transparent 13px, #F4F0E6 13px 15px, #A39A8A 20px, transparent 20px) 50% 0 / 56px 34px repeat-y;
-    }
-}
-@media (min-width: 1230px) {
-    html[data-app="hibi"] .hb-tabs { position: absolute; left: calc(100% + 9px); top: 26px; bottom: 26px; display: grid; gap: 4px; }
-    html[data-app="hibi"] .hb-tabs span { display: grid; place-items: center; width: 31px; border-radius: 0 9px 9px 0; writing-mode: vertical-rl; background: var(--tab); color: #3B3024; font-size: 0.8rem; font-weight: 600; }
-    html[data-app="hibi"] .hb-tabs span:nth-child(4n+1) { --tab: #F0B7AC; }
-    html[data-app="hibi"] .hb-tabs span:nth-child(4n+2) { --tab: #F5DA8E; }
-    html[data-app="hibi"] .hb-tabs span:nth-child(4n+3) { --tab: #B9D3AE; }
-    html[data-app="hibi"] .hb-tabs span:nth-child(4n) { --tab: #AFCDE2; }
-}
-
 /* Headings are handwritten and highlighted */
 html[data-app="hibi"] :is(.sc-head, .sc-final, .sc-card) { --head-font: var(--hand); }
 html[data-app="hibi"] :is(.sc-head, .sc-final) h2 { font: 700 clamp(2.6rem, 6vw, 4rem)/1.1 var(--hand); letter-spacing: 0; }

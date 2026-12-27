@@ -72,12 +72,6 @@
             title: { tr: ['Her gün için', 'küçük bir an.'], en: ['A little space', 'for every day.'] },
             notes: { tr: ['Ücretsiz başla', 'Reklam yok', 'Tüm cihazlarında'], en: ['Free to start', 'No ads', 'On all your devices'] },
             shots: ['turn', 'calendar'],
-            // Ring binding and month tabs of the open planner.
-            scene: function (lang) {
-                var months = lang === 'en' ? 'JAN FEB MAR APR MAY JUN JUL AUG SEP OCT NOV DEC' : 'OCA ŞUB MAR NİS MAY HAZ TEM AĞU EYL EKİ KAS ARA';
-                return '<i class="hb-rings" aria-hidden="true"></i><div class="hb-tabs" aria-hidden="true">' +
-                    months.split(' ').map(function (m) { return '<span>' + m + '</span>'; }).join('') + '</div>';
-            },
             decor: function (lang) {
                 return sticker(FLOWER, 'left:-2%;top:2%;width:12%') +
                     sticker(STAR, 'right:21%;top:-3%;width:10%') +
